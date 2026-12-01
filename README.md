@@ -1,5 +1,9 @@
 # jevsweeper
 
+![jevsweeper playing an Expert board, sped up 4x](docs/demo.gif)
+
+*Jev solving a board pretty reliably when it isn't forced to guess. 4x speed; [original clip on X](https://x.com/chuka_ze/status/2102105562729111607).*
+
 Play Windows XP Minesweeper by sending the live board to a System One API — either [hosted TypeSafe Jev](https://docs.typesafe.ai/introduction) or [local-jev](https://github.com/amithgc/local-jev) — then clicking or flagging the next square.
 
 Both backends speak the same `/v1/systemone` wire format, so this bot uses `typesafe-sdk` for either. Code first flags or clicks cells that Minesweeper numbers already force (100% mine or 100% safe). Remaining frontier cells get two Nouls each — “safe to left-click?” and “is this a mine?” — then the bot left-clicks safes and right-clicks flags. Uncertain cells are flagged rather than clicked if the mine score is higher.
